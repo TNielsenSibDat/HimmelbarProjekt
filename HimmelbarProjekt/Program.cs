@@ -1,4 +1,7 @@
 using HimmelbarProjekt.Components;
+using HimmelbarProjekt.DB;
+using HimmelbarProjekt.Repositories;
+using HimmelbarProjekt.Services;
 
 namespace HimmelbarProjekt
 {
@@ -6,11 +9,19 @@ namespace HimmelbarProjekt
     {
         public static void Main(string[] args)
         {
+
+            string connectionstring = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "..", "DB", "HimmelBarDb.db");
+            connectionstring = System.IO.Path.GetFullPath(connectionstring);
+
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
             builder.Services.AddRazorComponents()
                 .AddInteractiveServerComponents();
+
+            builder.Services.AddScoped<OrderRepository>();
+            builder.Services.AddScoped<OrderService>();
+            builder.Services.AddSingleton<IDatabaseFactory>(_ => new SQLiteDatabaseFactory(connectionstring));
 
             var app = builder.Build();
 
