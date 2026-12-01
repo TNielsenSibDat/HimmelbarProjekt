@@ -23,6 +23,20 @@ namespace HimmelbarProjekt.Services
         //Metode til at beregne totalpris af alle items i order
 
 
+        //Metode til at tilføje en vare til ordre
+        //(rent visuelt svarer det vel til at navnet på varen skrives i ordre-vinduet
+        //- det navn tager vores program så og "søger" efter i databasen
+        //- hvis det fx er mojito hentes alle ingredienser for mojito
+        //- så skal der vises måske checkboxe ud fra hver ingrediens hvor man så kan trykke nej til det man vil)
+        //Skal vi så måske have en DrinkService klasse der står for den der søgningsmetode? Den står for at via et
+        //string itemName at finde ud af hvilke ingredienser der indgår i den.
+
+
+        //Metode ti at fjerne en vare fra ordre
+
+
+        //Metode til at 
+
 
     }
 }
