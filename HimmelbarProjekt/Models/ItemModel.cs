@@ -7,5 +7,8 @@
         public int Amount   { get; set; }
         public decimal Price { get; set; }
         public int Type { get; set; }
+
+        public List<IngredientModel> Ingredients { get; set; }
+        = new();
     }
 }

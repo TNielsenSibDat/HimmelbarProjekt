@@ -1,11 +1,25 @@
 ﻿@page "/"
 @inject ItemService itemService
+@inject CartService cartService
+@inject NavigationManager navigation
+@rendermode InteractiveServer
 
 <PageTitle>Menu</PageTitle>
+
+<button class="order-button" @onclick="ShowCart">
+    Vis kurv
+</button>
 
 <div class="page-container">
 
     <h1>🍹 Menu</h1>
+
+    @if (!string.IsNullOrEmpty(message))
+    {
+        <div class="confirmation-message">
+            @message
+        </div>
+    }
 
     <h3>Drinks</h3>
     <div class="category">
@@ -17,7 +31,7 @@
                     <div class="item-price">@item.Price kr</div>
                 </div>
 
-                <button class="order-button">
+                <button class="order-button" @onclick="() => AddItem(item)">
                     Order
                 </button>
             </div>
@@ -34,9 +48,10 @@
                     <div class="item-price">@item.Price kr</div>
                 </div>
 
-                <button class="order-button">
+                <button class="order-button" @onclick="() => AddItem(item)">
                     Order
                 </button>
+
             </div>
         }
     </div>
@@ -51,7 +66,7 @@
                     <div class="item-price">@item.Price kr</div>
                 </div>
 
-                <button class="order-button">
+                <button class="order-button" @onclick="() => AddItem(item)">
                     Order
                 </button>
             </div>
@@ -68,7 +83,7 @@
                     <div class="item-price">@item.Price kr</div>
                 </div>
 
-                <button class="order-button">
+                <button class="order-button" @onclick="() => AddItem(item)">
                     Order
                 </button>
             </div>
@@ -84,6 +99,8 @@
     List<ItemModel> wine = new();
     List<ItemModel> snacks = new();
 
+    string message = "";
+
     protected override async Task OnInitializedAsync()
     {
         drinks = itemService.GetItemsByType(0);
@@ -92,6 +109,24 @@
         snacks = itemService.GetItemsByType(3);
     }
 
+    private async Task AddItem(ItemModel item)
+    {
+        cartService.AddItem(item);
 
+        message = $"{item.ItemName} tilføjet til kurven";
+
+        StateHasChanged();
+
+        await Task.Delay(2000);
+
+        message = "";
+
+        StateHasChanged();
+    }
+
+    public void ShowCart()
+    {
+        navigation.NavigateTo("/cart");
+    }
 
 }

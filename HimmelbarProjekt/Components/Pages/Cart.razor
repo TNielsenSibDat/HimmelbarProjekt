@@ -1,5 +1,92 @@
-﻿<h3>Cart</h3>
+﻿@page "/cart"
+@rendermode InteractiveServer
+
+@inject CartService cartService
+@inject ItemService itemService
+@inject OrderService orderService
+
+<h3>Kurv</h3>
+
+@if (!cartService.Items.Any())
+{
+    <p>Kurven er tom.</p>
+}
+else
+{
+    @foreach (var item in cartService.Items)
+    {
+        <div class="cart-item">
+
+            <h4>@item.ItemName</h4>
+
+            <p><strong>Pris:</strong> @item.Price kr</p>
+
+            @if (item.Ingredients.Any())
+            {
+                <h5>Ingredienser</h5>
+
+                @foreach (var ingredient in item.Ingredients)
+                {
+                    <div class="ingredient-row">
+                        <span>@ingredient.IngredientName</span>
+
+                        <button class="ingredient-button"
+                                @onclick="() => RemoveIngredient(item, ingredient)">
+                            Fjern
+                        </button>
+                    </div>
+                }
+            }
+
+            <hr />
+        </div>
+    }
+
+   
+
+    <div class="total-price">
+        <h3>Total: @cartService.Items.Sum(i => i.Price) kr</h3>
+
+        <div class="create-order-section">
+            <label>Bordnummer:</label>
+            <input type="number" @bind="tableNumber" />
+
+            <button class="create-order-button"
+                    @onclick="CreateOrder">
+                Opret ordre
+            </button>
+        </div>
+    </div>
+
+
+}
 
 @code {
 
+    private int tableNumber;
+
+
+    protected override Task OnInitializedAsync()
+    {
+        foreach (var item in cartService.Items)
+        {
+            item.Ingredients =
+                itemService.GetIngredientsForItem(item.ItemId);
+        }
+
+        return Task.CompletedTask;
+    }
+
+    private void RemoveIngredient(ItemModel item, IngredientModel ingredient)
+    {
+        item.Ingredients.Remove(ingredient);
+    }
+
+    private void CreateOrder()
+    {
+        
+        orderService.AddOrder(1, tableNumber, cartService.Items);
+
+        cartService.Clear();
+    }
 }

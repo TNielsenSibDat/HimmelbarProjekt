@@ -13,6 +13,17 @@ h3 {
     padding-bottom: 0.5rem;
 }
 
+.confirmation-message {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
 .category {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
