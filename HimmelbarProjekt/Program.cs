@@ -19,6 +19,8 @@ namespace HimmelbarProjekt
             builder.Services.AddRazorComponents()
                 .AddInteractiveServerComponents();
 
+            builder.Services.AddScoped<ItemService>();
+            builder.Services.AddScoped<ItemRepository>();
             builder.Services.AddScoped<OrderRepository>();
             builder.Services.AddScoped<OrderService>();
             builder.Services.AddSingleton<IDatabaseFactory>(_ => new SQLiteDatabaseFactory(connectionstring));

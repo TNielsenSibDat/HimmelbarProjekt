@@ -1,24 +1,97 @@
 ﻿@page "/"
-@inject OrderRepository orderRepository
+@inject ItemService itemService
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Menu</PageTitle>
 
-<h1>Hello, world!</h1>
+<div class="page-container">
 
-@foreach (int abe in userids)
-{
-    <p>@abe</p>
-}
+    <h1>🍹 Menu</h1>
 
-Welcome to your new app.
+    <h3>Drinks</h3>
+    <div class="category">
+        @foreach (var item in drinks)
+        {
+            <div class="item-card">
+                <div>
+                    <div class="item-name">@item.ItemName</div>
+                    <div class="item-price">@item.Price kr</div>
+                </div>
 
-@code{
-    private List<int> userids = new List<int>();
+                <button class="order-button">
+                    Order
+                </button>
+            </div>
+        }
+    </div>
+
+    <h3>🍺 Beer</h3>
+    <div class="category">
+        @foreach (var item in beer)
+        {
+            <div class="item-card">
+                <div>
+                    <div class="item-name">@item.ItemName</div>
+                    <div class="item-price">@item.Price kr</div>
+                </div>
+
+                <button class="order-button">
+                    Order
+                </button>
+            </div>
+        }
+    </div>
+
+    <h3>🍷 Wine</h3>
+    <div class="category">
+        @foreach (var item in wine)
+        {
+            <div class="item-card">
+                <div>
+                    <div class="item-name">@item.ItemName</div>
+                    <div class="item-price">@item.Price kr</div>
+                </div>
+
+                <button class="order-button">
+                    Order
+                </button>
+            </div>
+        }
+    </div>
+
+    <h3>🥜 Snacks</h3>
+    <div class="category">
+        @foreach (var item in snacks)
+        {
+            <div class="item-card">
+                <div>
+                    <div class="item-name">@item.ItemName</div>
+                    <div class="item-price">@item.Price kr</div>
+                </div>
+
+                <button class="order-button">
+                    Order
+                </button>
+            </div>
+        }
+    </div>
+
+</div>
+
+@code {
+
+    List<ItemModel> drinks = new();
+    List<ItemModel> beer = new();
+    List<ItemModel> wine = new();
+    List<ItemModel> snacks = new();
 
     protected override async Task OnInitializedAsync()
     {
-        userids = orderRepository.Test();
+        drinks = itemService.GetItemsByType(0);
+        beer = itemService.GetItemsByType(1);
+        wine = itemService.GetItemsByType(2);
+        snacks = itemService.GetItemsByType(3);
     }
+
 
 
 }
