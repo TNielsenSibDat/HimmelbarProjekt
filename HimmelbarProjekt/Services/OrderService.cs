@@ -1,4 +1,5 @@
-﻿using HimmelbarProjekt.Repositories;
+﻿using HimmelbarProjekt.Models;
+using HimmelbarProjekt.Repositories;
 
 namespace HimmelbarProjekt.Services
 {
@@ -6,11 +7,26 @@ namespace HimmelbarProjekt.Services
     {
         public OrderRepository orderRepository;
         
+
+
         public OrderService(OrderRepository orderRepository)
         {
             this.orderRepository = orderRepository;
         }
 
+        public void AddOrder(int userId, int tableId, List<ItemModel> items)
+        {
+            int orderId = orderRepository.CreateOrder(userId, tableId);
+            
+            AddItemsInOrder(orderId, items);
+
+            
+        }
+
+        public void AddItemsInOrder(int orderId, List<ItemModel> items)
+        {
+            orderRepository.AddItemsToOrder(orderId, items);
+        }
 
         //Metode til at hente alle orders (bruges til medarbejders ordreoversigt) sendes til repo
 
