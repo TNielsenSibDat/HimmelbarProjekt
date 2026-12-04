@@ -8,5 +8,6 @@
 
         //Kunne også være en enum, men bliver måske kringlet ift database - er nok nemmere at holde som string
         public string status { get; set; } = "";
+
     }
 }

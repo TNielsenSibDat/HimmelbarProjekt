@@ -23,6 +23,8 @@ namespace HimmelbarProjekt
             builder.Services.AddScoped<ItemRepository>();
             builder.Services.AddScoped<OrderRepository>();
             builder.Services.AddScoped<OrderService>();
+            builder.Services.AddScoped<IngredientRepository>();
+            builder.Services.AddScoped<IngredientService>();
             builder.Services.AddSingleton<CartService>();
             
             builder.Services.AddSingleton<IDatabaseFactory>(_ => new SQLiteDatabaseFactory(connectionstring));
