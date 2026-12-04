@@ -87,21 +87,17 @@ namespace HimmelbarProjekt.Repositories
                 int id = reader.GetInt32(reader.GetOrdinal("UserId"));
                 string username = reader.GetString(reader.GetOrdinal("Username"));
                 string password = reader.GetString(reader.GetOrdinal("Password"));
-                string firstName = reader.GetString(reader.GetOrdinal("FirstName"));
-                string surname = reader.GetString(reader.GetOrdinal("Surname"));
                 string role = reader.GetString(reader.GetOrdinal("Role"));
 
-                /*
+                
                 UserModel user = new UserModel();
-                user.UserId = id;
-                user.Username = username;
-                user.Password = password;
-                user.FirstName = firstName;
-                user.Surname = surname;
-                user.Role = role;
+                user.userId = id;
+                user.username = username;
+                user.password = password;
+                user.role = role;
                 
                 users.Add(user);
-                */
+                
             }
 
             return users;

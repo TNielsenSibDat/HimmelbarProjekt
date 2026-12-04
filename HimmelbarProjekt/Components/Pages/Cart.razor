@@ -56,6 +56,7 @@ else
                     @onclick="CreateOrder">
                 Opret ordre
             </button>
+            <p class="alert-danger">@message</p>
         </div>
     </div>
 
@@ -65,7 +66,7 @@ else
 @code {
 
     private int tableNumber;
-
+    private string message = "";
 
     protected override Task OnInitializedAsync()
     {
@@ -85,9 +86,15 @@ else
 
     private void CreateOrder()
     {
-        
+        if(tableNumber < 1 || tableNumber > 100)
+        {
+            message = "Bordnummer skal være mellem 1 og 100";
+            return;
+        }
+
         orderService.AddOrder(1, tableNumber, cartService.Items);
 
         cartService.Clear();
+        message = "";
     }
 }

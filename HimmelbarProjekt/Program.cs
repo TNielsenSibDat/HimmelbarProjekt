@@ -2,6 +2,9 @@ using HimmelbarProjekt.Components;
 using HimmelbarProjekt.DB;
 using HimmelbarProjekt.Repositories;
 using HimmelbarProjekt.Services;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using System.Security.Claims;
 
 namespace HimmelbarProjekt
 {
@@ -29,7 +32,59 @@ namespace HimmelbarProjekt
             
             builder.Services.AddSingleton<IDatabaseFactory>(_ => new SQLiteDatabaseFactory(connectionstring));
 
+
+            //Authentication og Authorization
+            builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options => { options.LoginPath = "/login"; options.AccessDeniedPath = "/access-denied"; });
+            builder.Services.AddAuthorization();
+            builder.Services.AddCascadingAuthenticationState();
+
+
             var app = builder.Build();
+
+
+            AddLogoutEndpoint(app);
+
+
+            app.MapPost("/account/login", async (HttpContext context, UserRepository userRepository) =>
+            {
+                //finder form fra httpcontexts http request
+                var form = await context.Request.ReadFormAsync();
+
+                //henter data fra form
+                var username = form["username"].ToString();
+                var password = form["password"].ToString();
+
+                //finder useren hvis username og password er lig variablerne username og password
+                var user = userRepository.ReadAllUsers().FirstOrDefault(x => x.username == username && x.password == password);
+
+                //Hvis user er null sendes parameteren error=true med i URL så vi kan bruge den til fejlhåndering på UI siden
+                if (user == null)
+                {
+                    return Results.Redirect("/login?error=true");
+                }
+
+                //Opretter liste af claims (oplysninger om en User)
+                var claims = new List<Claim>
+                {
+                    new Claim(ClaimTypes.Name, user.username),
+                    new Claim(ClaimTypes.Role, user.role),
+                    new Claim(ClaimTypes.NameIdentifier, user.userId.ToString())
+                };
+
+
+                var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+                var principal = new ClaimsPrincipal(identity);
+
+                await context.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
+
+                //Sender useren til forsiden
+                return Results.Redirect("/");
+            });
+
+
+
+
+
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
@@ -42,6 +97,9 @@ namespace HimmelbarProjekt
             app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
             app.UseHttpsRedirection();
 
+            app.UseAuthentication();
+            app.UseAuthorization();
+
             app.UseAntiforgery();
 
             app.MapStaticAssets();
@@ -49,6 +107,19 @@ namespace HimmelbarProjekt
                 .AddInteractiveServerRenderMode();
 
             app.Run();
+        }
+
+
+        private static void AddLogoutEndpoint(WebApplication app)
+        {
+            app.MapPost("/account/logout", async (HttpContext context) => {
+
+                await context.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+
+                //Sender useren til forsiden
+                return Results.Redirect("/");
+
+            });
         }
     }
 }
