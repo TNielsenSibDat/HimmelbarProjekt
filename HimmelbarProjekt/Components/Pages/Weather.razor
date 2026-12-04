@@ -1,4 +1,6 @@
 ﻿@page "/weather"
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Roles="User")]
 @attribute [StreamRendering]
 
 <PageTitle>Weather</PageTitle>
