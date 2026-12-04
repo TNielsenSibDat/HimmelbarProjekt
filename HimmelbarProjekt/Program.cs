@@ -79,7 +79,7 @@ namespace HimmelbarProjekt
 
                 //Sender useren til forsiden
                 return Results.Redirect("/");
-            }).DisableAntiforgery();
+            });
 
 
 
@@ -112,14 +112,15 @@ namespace HimmelbarProjekt
 
         private static void AddLogoutEndpoint(WebApplication app)
         {
-            app.MapPost("/account/logout", async (HttpContext context) => {
+            app.MapPost("/account/logout", async (HttpContext context) =>
+            {
 
                 await context.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
 
                 //Sender useren til forsiden
                 return Results.Redirect("/");
 
-            }).DisableAntiforgery();
+            });
         }
     }
 }

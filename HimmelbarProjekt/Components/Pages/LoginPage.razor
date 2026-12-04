@@ -16,6 +16,7 @@
     <!--hvis user ikke er logged ind vises input felter til at logge ind-->
     <NotAuthorized>
         <form method="post" action="/account/login">
+            <AntiforgeryToken />
             <div>
                 <label>Brugernavn</label>
                 <input name="username" required />
