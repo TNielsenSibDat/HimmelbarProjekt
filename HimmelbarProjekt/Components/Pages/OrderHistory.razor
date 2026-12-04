@@ -1,0 +1,71 @@
+﻿@page "/orderhistory"
+@rendermode InteractiveServer
+
+@inject OrderService orderService
+
+<h1>Orderhistorik</h1>
+
+@if (!orders.Any())
+{
+    <p>Du har ingen tidligere ordrer.</p>
+}
+else
+{
+    @foreach (var order in orders)
+    {
+        <div class="order-card">
+
+            <h3>Ordre #@order.orderId</h3>
+
+            <p>
+                <strong>Status:</strong> @order.status
+            </p>
+
+            <p>
+                <strong>Bord:</strong> @order.tableId
+            </p>
+
+            <h4>Varer</h4>
+
+            @foreach (var item in order.items)
+            {
+                <div class="item-card">
+
+                    <p>
+                        <strong>@item.ItemName</strong>
+                        - @item.Price kr
+                    </p>
+
+                    @if (item.Ingredients.Any())
+                    {
+                        <ul>
+                            @foreach (var ingredient in item.Ingredients)
+                            {
+                                <li>@ingredient.IngredientName</li>
+                            }
+                        </ul>
+                    }
+                </div>
+            }
+
+            <p>
+                <strong>Total:</strong>
+                @order.items.Sum(i => i.Price) kr
+            </p>
+            <button class="create-order-button">Genbestil</button>
+
+        </div>
+    }
+}
+
+@code {
+
+    private List<OrderModel> orders = new();
+
+    protected override void OnInitialized()
+    {
+        // Bob = UserId 1
+        orders = orderService.GetOrdersByUserId(1);
+    }
+
+}

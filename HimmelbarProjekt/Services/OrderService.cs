@@ -6,12 +6,16 @@ namespace HimmelbarProjekt.Services
     public class OrderService
     {
         public OrderRepository orderRepository;
-        
+
+        ItemRepository itemRepository;
+        IngredientRepository ingredientRepository;
 
 
-        public OrderService(OrderRepository orderRepository)
+        public OrderService(OrderRepository orderRepository, ItemRepository itemRepository, IngredientRepository ingredientRepository)
         {
             this.orderRepository = orderRepository;
+            this.itemRepository = itemRepository;
+            this.ingredientRepository = ingredientRepository;
         }
 
         public void AddOrder(int userId, int tableId, List<ItemModel> items)
@@ -32,7 +36,22 @@ namespace HimmelbarProjekt.Services
 
 
         //Metode til at hente alle orders baseret på gæsteid (bruges til gæsters historik) sendes til repo
+        public List<OrderModel> GetOrdersByUserId(int userId)
+        {
+            List<OrderModel> orders = orderRepository.GetOrdersByUserId(userId);
 
+            foreach (var order in orders)
+            {
+                order.items = itemRepository.GetItemsForOrder(order.orderId);
+
+                foreach (var item in order.items)
+                {
+                    item.Ingredients = ingredientRepository.GetIngredientsForItem(item.ItemId);
+                }
+            }
+
+            return orders;
+        }
 
         //Metode til at gemme order i databasen sendes til repo
 

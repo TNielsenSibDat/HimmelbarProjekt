@@ -59,7 +59,47 @@ namespace HimmelbarProjekt.Repositories
             return itemList;
         }
 
-        
+        public List<ItemModel> GetItemsForOrder(int orderId)
+        {
+            List<ItemModel> items = new List<ItemModel>();
+
+            using IDbConnection connection = factory.CreateConnection();
+
+            connection.Open();
+
+            using IDbCommand command = connection.CreateCommand();
+
+            command.CommandText = @"SELECT Item.* FROM Item INNER JOIN Contains ON Item.ItemId = Contains.Item_Id WHERE Contains.Order_Id = @OrderId";
+
+            IDbDataParameter orderIdParameter = command.CreateParameter();
+            orderIdParameter.ParameterName = "@OrderId";
+            orderIdParameter.DbType = DbType.Int32;
+            orderIdParameter.Value = orderId;
+            command.Parameters.Add(orderIdParameter);
+
+            using IDataReader reader = command.ExecuteReader();
+
+            while (reader.Read())
+            {
+                ItemModel item = new ItemModel();
+
+                int itemId = reader.GetInt32(reader.GetOrdinal("ItemId"));
+                string itemName = reader.GetString(reader.GetOrdinal("ItemName"));
+                int amount = reader.GetInt32(reader.GetOrdinal("Amount"));
+                int type = reader.GetInt32(reader.GetOrdinal("Type"));
+                decimal price = reader.GetDecimal(reader.GetOrdinal("ItemPrice"));
+
+                item.ItemId = itemId;
+                item.ItemName = itemName;
+                item.Amount = amount;
+                item.Type = type;
+                item.Price = price;
+
+                items.Add(item);
+            }
+
+            return items;
+        }
     }
 
 }

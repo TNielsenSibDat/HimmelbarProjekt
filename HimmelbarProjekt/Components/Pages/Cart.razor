@@ -3,6 +3,7 @@
 
 @inject CartService cartService
 @inject ItemService itemService
+@inject IngredientService ingredientService
 @inject OrderService orderService
 
 <h3>Kurv</h3>
@@ -71,7 +72,7 @@ else
         foreach (var item in cartService.Items)
         {
             item.Ingredients =
-                itemService.GetIngredientsForItem(item.ItemId);
+                ingredientService.GetIngredientByItem(item.ItemId);
         }
 
         return Task.CompletedTask;

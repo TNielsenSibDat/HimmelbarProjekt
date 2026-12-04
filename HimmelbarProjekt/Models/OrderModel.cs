@@ -8,6 +8,9 @@
 
         //Kunne også være en enum, men bliver måske kringlet ift database - er nok nemmere at holde som string
         public string status { get; set; } = "";
+        public int userId { get; set; }
+
+        public List<ItemModel>? items { get; set; }
 
     }
 }

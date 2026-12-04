@@ -1,5 +1,7 @@
 ﻿using HimmelbarProjekt.DB;
+using HimmelbarProjekt.Models;
 using System.Data;
+
 
 namespace HimmelbarProjekt.Repositories
 {
@@ -25,7 +27,7 @@ namespace HimmelbarProjekt.Repositories
 
              
             command.CommandText = @"INSERT INTO User(Username, Password, FirstName, Surname, Role) Values (@Username, @Password, @FirstName, @Surname, @Role)";
-
+            /*
             IDbDataParameter nameParameter = command.CreateParameter();
             nameParameter.ParameterName = "@Username";
             nameParameter.DbType = DbType.String;
@@ -55,7 +57,7 @@ namespace HimmelbarProjekt.Repositories
             roleParameter.DbType = DbType.String;
             roleParameter.Value = user.Role;
             command.Parameters.Add(roleParameter);
-
+            */
 
             command.ExecuteNonQuery();
 
@@ -89,6 +91,7 @@ namespace HimmelbarProjekt.Repositories
                 string surname = reader.GetString(reader.GetOrdinal("Surname"));
                 string role = reader.GetString(reader.GetOrdinal("Role"));
 
+                /*
                 UserModel user = new UserModel();
                 user.UserId = id;
                 user.Username = username;
@@ -96,8 +99,9 @@ namespace HimmelbarProjekt.Repositories
                 user.FirstName = firstName;
                 user.Surname = surname;
                 user.Role = role;
-
+                
                 users.Add(user);
+                */
             }
 
             return users;
