@@ -79,7 +79,7 @@ namespace HimmelbarProjekt
 
                 //Sender useren til forsiden
                 return Results.Redirect("/");
-            });
+            }).DisableAntiforgery();
 
 
 
@@ -100,7 +100,7 @@ namespace HimmelbarProjekt
             app.UseAuthentication();
             app.UseAuthorization();
 
-            app.UseAntiforgery();
+           app.UseAntiforgery();
 
             app.MapStaticAssets();
             app.MapRazorComponents<App>()
@@ -119,7 +119,7 @@ namespace HimmelbarProjekt
                 //Sender useren til forsiden
                 return Results.Redirect("/");
 
-            });
+            }).DisableAntiforgery();
         }
     }
 }
