@@ -1,8 +1,11 @@
 ﻿@page "/orderhistory"
 @rendermode InteractiveServer
 @using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Components.Authorization
 @attribute [Authorize(Roles = "User")]
 @inject OrderService orderService
+@using System.Security.Claims
+@inject AuthenticationStateProvider auth
 
 <h1>Orderhistorik</h1>
 
@@ -63,11 +66,23 @@ else
 @code {
 
     private List<OrderModel> orders = new();
+    private int userId;
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
-        // Bob = UserId 1
-        orders = orderService.GetOrdersByUserId(1);
+        var authenticationState = await auth.GetAuthenticationStateAsync();
+
+        var claimsUser = authenticationState.User;
+
+        var userIdValue = claimsUser.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+
+        if (int.TryParse(userIdValue, out int id))
+        {
+            userId = id;
+        }
+        
+        orders = orderService.GetOrdersByUserId(userId);
     }
 
 }

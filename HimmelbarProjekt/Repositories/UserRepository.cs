@@ -8,56 +8,44 @@ namespace HimmelbarProjekt.Repositories
     public class UserRepository
     {
         //Injector databaseFactory
-        IDatabaseFactory databaseFactory;
+        IDatabaseFactory factory;
 
-        public UserRepository(IDatabaseFactory databaseFactory)
+        public UserRepository(IDatabaseFactory factory)
         {
-            this.databaseFactory = databaseFactory;
+            this.factory = factory;
         }
 
         //metode til at oprette en user
         public void CreateUser(UserModel user)
         {
 
-            using IDbConnection connection = databaseFactory.CreateConnection();
+            using IDbConnection connection = factory.CreateConnection();
 
             connection.Open();
 
             using IDbCommand command = connection.CreateCommand();
 
              
-            command.CommandText = @"INSERT INTO User(Username, Password, FirstName, Surname, Role) Values (@Username, @Password, @FirstName, @Surname, @Role)";
-            /*
+            command.CommandText = @"INSERT INTO User(Username, Password, Role) Values (@Username, @Password, @Role)";
+            
             IDbDataParameter nameParameter = command.CreateParameter();
             nameParameter.ParameterName = "@Username";
             nameParameter.DbType = DbType.String;
-            nameParameter.Value = user.Username;
+            nameParameter.Value = user.username;
             command.Parameters.Add(nameParameter);
 
             IDbDataParameter passwordParameter = command.CreateParameter();
             passwordParameter.ParameterName = "@Password";
             passwordParameter.DbType = DbType.String;
-            passwordParameter.Value = user.Password;
+            passwordParameter.Value = user.password;
             command.Parameters.Add(passwordParameter);
-
-            IDbDataParameter firstNameParameter = command.CreateParameter();
-            firstNameParameter.ParameterName = "@FirstName";
-            firstNameParameter.DbType = DbType.String;
-            firstNameParameter.Value = user.FirstName;
-            command.Parameters.Add(firstNameParameter);
-
-            IDbDataParameter surnameParameter = command.CreateParameter();
-            surnameParameter.ParameterName = "@Surname";
-            surnameParameter.DbType = DbType.String;
-            surnameParameter.Value = user.Surname;
-            command.Parameters.Add(surnameParameter);
 
             IDbDataParameter roleParameter = command.CreateParameter();
             roleParameter.ParameterName = "@Role";
             roleParameter.DbType = DbType.String;
-            roleParameter.Value = user.Role;
+            roleParameter.Value = user.role;
             command.Parameters.Add(roleParameter);
-            */
+            
 
             command.ExecuteNonQuery();
 
@@ -72,7 +60,7 @@ namespace HimmelbarProjekt.Repositories
         {
             List<UserModel> users = new List<UserModel>();
 
-            using IDbConnection connection = databaseFactory.CreateConnection();
+            using IDbConnection connection = factory.CreateConnection();
 
             connection.Open();
 

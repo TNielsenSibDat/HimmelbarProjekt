@@ -1,11 +1,76 @@
 ﻿@page "/createnewuser"
-<h3>CreateNewUser</h3>
+@using Microsoft.Data.Sqlite
+@inject UserService userService
+@rendermode InteractiveServer
+<h3>Opret ny bruger</h3>
+
+<EditForm Model="newUser" OnValidSubmit="ValidSubmit" OnInvalidSubmit="InvalidSubmit" FormName="NewUserForm">
+    <DataAnnotationsValidator/>
+    <div class="col-md-8">
+        <InputText id="username" @bind-Value="newUser.username" class="form-control" placeholder="Skriv brugernavn..." />
+        <ValidationMessage For="@(() => newUser.username)" class="text-danger" />
+
+    </div>
+    <br />
+    <div class="col-md-8">
+        <InputText id="password" type="password" @bind-Value="newUser.password" class="form-control"  placeholder="Skriv kodeord..." />
+        <ValidationMessage For="@(() => newUser.password)" class="text-danger" />
+    </div>
+    <button type="submit" class="btn btn-primary px-4 py-2">
+    <i class=""></i> Opret bruger
+    </button>
+            
+</EditForm>
+@if (!string.IsNullOrEmpty(message))
+{
+    if (!succeded)
+    {
+        <p class="alert-danger">@message</p>
+    }
+    else
+    {
+        <p class="alert-success">@message</p>
+    }
 
 
+}
 
 
 
 @code {
     [SupplyParameterFromForm(FormName = "NewUserForm")]
-    public UserModel user { get; set; } = new UserModel();
+    public UserModel newUser { get; set; } = new UserModel();
+    private string message = "";
+    private bool succeded = false;
+
+
+
+    public void ValidSubmit()
+    {
+        try
+        {
+            userService.SaveUser(newUser);
+            message = $"Brugeren '{newUser.username}' blev oprettet i systemet";
+            succeded = true;
+
+            newUser = new UserModel();
+        }
+        catch (SqliteException)
+        {
+            message = "Der skete en fejl. Der findes potentielt allerede en bruger med dette brugernavn.";
+            succeded = false;
+        }
+        catch (Exception ex)
+        {
+            message = $"Der opstod en uventet fejl: {ex.Message}";
+            succeded = false;
+        }
+    }
+
+    public void InvalidSubmit()
+    {
+        message = "Husk at udfylde alle felter korrekt.";
+        succeded = false;
+    }
+
 }
