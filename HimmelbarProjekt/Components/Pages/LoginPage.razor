@@ -3,7 +3,14 @@
 @rendermode InteractiveServer
 @page "/login"
 
-<h3>Login</h3>
+<AuthorizeView>
+    <NotAuthorized>
+        <h3>Login</h3>
+    </NotAuthorized>
+    <Authorized>
+        <h3>Log ud</h3>
+    </Authorized>
+</AuthorizeView>
 
 <!--vi bruger authorizeview til at vise forskelligt ui baseret på om brugeren er authorized (logget ind) eller ej-->
 <AuthorizeView>
