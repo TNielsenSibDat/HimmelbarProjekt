@@ -1,9 +1,11 @@
 ﻿@page "/orderhistory"
 @rendermode InteractiveServer
-
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Roles = "User")]
 @inject OrderService orderService
 
 <h1>Orderhistorik</h1>
+
 
 @if (!orders.Any())
 {
