@@ -6,9 +6,14 @@
 @inject CartService cartService
 @inject ItemService itemService
 @inject IngredientService ingredientService
+@inject NavigationManager navigation
 @inject OrderService orderService
 
 <h3>Kurv</h3>
+
+<button class="back-button" @onclick="ShowHome">
+    Tilbage til menu
+</button>
 
 @if (!cartService.Items.Any())
 {
@@ -23,6 +28,11 @@ else
             <h4>@item.ItemName</h4>
 
             <p><strong>Pris:</strong> @item.Price kr</p>
+
+            <button class="item-button"
+                    @onclick="() => RemoveItem(item)">
+                Fjern vare
+            </button>
 
             @if (item.Ingredients.Any())
             {
@@ -101,6 +111,12 @@ else
         item.Ingredients.Remove(ingredient);
     }
 
+    private void RemoveItem(ItemModel item)
+    {
+        cartService.Items.Remove(item);
+
+    }
+
     private void CreateOrder()
     {
         if(tableNumber < 1 || tableNumber > 100)
@@ -119,5 +135,10 @@ else
 
         cartService.Clear();
         message = "";
+    }
+
+    private void ShowHome()
+    {
+        navigation.NavigateTo("/");   
     }
 }

@@ -34,9 +34,29 @@ h3 {
 }
 
 .ingredient-button {
-    background-color: #dc3545;
+    background-color: red;
     color: white;
     border: none;
+    border-radius: 6px;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.back-button {
+    background-color: gray;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.item-button {
+    background-color: darkred;
+    color: white;
+    border: 2px solid black;
     border-radius: 6px;
     padding: 0.4rem 0.8rem;
     cursor: pointer;

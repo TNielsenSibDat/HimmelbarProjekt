@@ -4,6 +4,8 @@
 @using Microsoft.AspNetCore.Components.Authorization
 @attribute [Authorize(Roles = "User")]
 @inject OrderService orderService
+@inject CartService cartService
+@inject NavigationManager navigation
 @using System.Security.Claims
 @inject AuthenticationStateProvider auth
 
@@ -57,7 +59,7 @@ else
                 <strong>Total:</strong>
                 @order.items.Sum(i => i.Price) kr
             </p>
-            <button class="create-order-button">Genbestil</button>
+            <button @onclick="() => ReOrder(order.items)" class="create-order-button">Genbestil</button>
 
         </div>
     }
@@ -85,9 +87,14 @@ else
         orders = orderService.GetOrdersByUserId(userId);
     }
 
-    public void ReOrder()
+    public void ReOrder(List<ItemModel> itemsInOrder)
     {
-        cartservice
+        for(int i = 0; i < itemsInOrder.Count; i++)
+        {
+            cartService.AddItem(itemsInOrder[i]);
+        }
+
+        navigation.NavigateTo("/cart");
     }
 
 }
