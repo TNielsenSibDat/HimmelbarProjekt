@@ -1,0 +1,11 @@
+﻿@page "/createnewuser"
+<h3>CreateNewUser</h3>
+
+
+
+
+
+@code {
+    [SupplyParameterFromForm(FormName = "NewUserForm")]
+    public UserModel user { get; set; } = new UserModel();
+}

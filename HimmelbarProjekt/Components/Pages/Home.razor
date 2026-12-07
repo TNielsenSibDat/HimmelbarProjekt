@@ -100,6 +100,7 @@
     List<ItemModel> snacks = new();
 
     string message = "";
+    
 
     protected override async Task OnInitializedAsync()
     {
@@ -107,6 +108,8 @@
         beer = itemService.GetItemsByType(1);
         wine = itemService.GetItemsByType(2);
         snacks = itemService.GetItemsByType(3);
+
+        
     }
 
     private async Task AddItem(ItemModel item)

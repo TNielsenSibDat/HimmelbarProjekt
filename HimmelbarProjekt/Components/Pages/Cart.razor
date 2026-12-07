@@ -1,6 +1,8 @@
 ﻿@page "/cart"
 @rendermode InteractiveServer
-
+@using Microsoft.AspNetCore.Components.Authorization
+@inject AuthenticationStateProvider auth
+@using System.Security.Claims
 @inject CartService cartService
 @inject ItemService itemService
 @inject IngredientService ingredientService
@@ -67,16 +69,31 @@ else
 
     private int tableNumber;
     private string message = "";
+    private int userId = 0;
 
-    protected override Task OnInitializedAsync()
+    protected override async Task OnInitializedAsync()
     {
+
+        var authenticationState = await auth.GetAuthenticationStateAsync();
+
+        var claimsUser = authenticationState.User;
+
+        var userIdValue = claimsUser.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+
+        if (int.TryParse(userIdValue, out int id))
+        {
+            userId = id;
+        }
+
+
         foreach (var item in cartService.Items)
         {
             item.Ingredients =
                 ingredientService.GetIngredientByItem(item.ItemId);
         }
 
-        return Task.CompletedTask;
+
     }
 
     private void RemoveIngredient(ItemModel item, IngredientModel ingredient)
@@ -92,7 +109,13 @@ else
             return;
         }
 
-        orderService.AddOrder(1, tableNumber, cartService.Items);
+        if(userId == 0)
+        {
+            message = "Du skal være logget ind for at bestille gennem appen";
+            return;
+        }
+
+        orderService.AddOrder(userId, tableNumber, cartService.Items);
 
         cartService.Clear();
         message = "";
