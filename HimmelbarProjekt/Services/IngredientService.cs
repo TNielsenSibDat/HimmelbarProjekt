@@ -1,15 +1,16 @@
-﻿using HimmelbarProjekt.Models;
+﻿using HimmelbarProjekt.Interfaces;
+using HimmelbarProjekt.Models;
 using HimmelbarProjekt.Repositories;
 
 namespace HimmelbarProjekt.Services
 {
     public class IngredientService
     {
-        public IngredientRepository ingredientRepository;
+        public IIngredientRepository ingredientRepository;
 
 
 
-        public IngredientService(IngredientRepository ingredientRepository)
+        public IngredientService(IIngredientRepository ingredientRepository)
         {
             this.ingredientRepository = ingredientRepository;
         }

@@ -1,12 +1,13 @@
-﻿using HimmelbarProjekt.Models;
+﻿using HimmelbarProjekt.Interfaces;
+using HimmelbarProjekt.Models;
 using HimmelbarProjekt.Repositories;
 
 namespace HimmelbarProjekt.Services
 {
     public class UserService
     {
-        UserRepository userRepository;
-        public UserService(UserRepository userRepository)
+        IUserRepository userRepository;
+        public UserService(IUserRepository userRepository)
         {
             this.userRepository = userRepository;
         }

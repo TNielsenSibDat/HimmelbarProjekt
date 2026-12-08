@@ -1,5 +1,6 @@
 using HimmelbarProjekt.Components;
 using HimmelbarProjekt.DB;
+using HimmelbarProjekt.Interfaces;
 using HimmelbarProjekt.Repositories;
 using HimmelbarProjekt.Services;
 using Microsoft.AspNetCore.Authentication;
@@ -23,12 +24,12 @@ namespace HimmelbarProjekt
                 .AddInteractiveServerComponents();
 
             builder.Services.AddScoped<ItemService>();
-            builder.Services.AddScoped<ItemRepository>();
-            builder.Services.AddScoped<OrderRepository>();
+            builder.Services.AddScoped<IItemRepository, ItemRepository>();
+            builder.Services.AddScoped<IOrderRepository, OrderRepository>();
             builder.Services.AddScoped<OrderService>();
-            builder.Services.AddScoped<IngredientRepository>();
+            builder.Services.AddScoped<IIngredientRepository, IngredientRepository>();
             builder.Services.AddScoped<IngredientService>();
-            builder.Services.AddScoped<UserRepository>();
+            builder.Services.AddScoped<IUserRepository, UserRepository>();
             builder.Services.AddScoped<UserService>();
             builder.Services.AddSingleton<CartService>();
             

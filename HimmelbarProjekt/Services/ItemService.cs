@@ -1,12 +1,13 @@
-﻿using HimmelbarProjekt.Models;
+﻿using HimmelbarProjekt.Interfaces;
+using HimmelbarProjekt.Models;
 using HimmelbarProjekt.Repositories;
 
 namespace HimmelbarProjekt.Services
 {
     public class ItemService
     {
-        ItemRepository itemRepository;
-        public ItemService(ItemRepository itemRepository)
+        IItemRepository itemRepository;
+        public ItemService(IItemRepository itemRepository)
         {
             this.itemRepository = itemRepository;
         }

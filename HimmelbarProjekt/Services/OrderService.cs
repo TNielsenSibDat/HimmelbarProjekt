@@ -1,17 +1,17 @@
-﻿using HimmelbarProjekt.Models;
+﻿using HimmelbarProjekt.Interfaces;
+using HimmelbarProjekt.Models;
 using HimmelbarProjekt.Repositories;
 
 namespace HimmelbarProjekt.Services
 {
     public class OrderService
     {
-        public OrderRepository orderRepository;
+        public IOrderRepository orderRepository;
+        IItemRepository itemRepository;
+        IIngredientRepository ingredientRepository;
 
-        ItemRepository itemRepository;
-        IngredientRepository ingredientRepository;
 
-
-        public OrderService(OrderRepository orderRepository, ItemRepository itemRepository, IngredientRepository ingredientRepository)
+        public OrderService(IOrderRepository orderRepository, IItemRepository itemRepository, IIngredientRepository ingredientRepository)
         {
             this.orderRepository = orderRepository;
             this.itemRepository = itemRepository;
