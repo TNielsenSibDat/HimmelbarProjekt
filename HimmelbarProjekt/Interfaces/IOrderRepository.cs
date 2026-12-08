@@ -12,6 +12,13 @@ namespace HimmelbarProjekt.Interfaces
         
 
         public List<OrderModel> GetOrdersByUserId(int userId);
-        
+
+        public List<OrderModel> GetAllOrders();
+
+        public OrderModel GetOrderByOrderId(int orderId);
+
+        public void UpdateOrder(OrderModel order);
+
+
     }
 }

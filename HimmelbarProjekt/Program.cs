@@ -32,7 +32,7 @@ namespace HimmelbarProjekt
             builder.Services.AddScoped<IUserRepository, UserRepository>();
             builder.Services.AddScoped<UserService>();
             builder.Services.AddSingleton<CartService>();
-            
+            builder.Services.AddSingleton<OrderNotification>();
             builder.Services.AddSingleton<IDatabaseFactory>(_ => new SQLiteDatabaseFactory(connectionstring));
 
 
@@ -48,7 +48,7 @@ namespace HimmelbarProjekt
             AddLogoutEndpoint(app);
 
 
-            app.MapPost("/account/login", async (HttpContext context, UserRepository userRepository) =>
+            app.MapPost("/account/login", async (HttpContext context, IUserRepository userRepository) =>
             {
                 //finder form fra httpcontexts http request
                 var form = await context.Request.ReadFormAsync();

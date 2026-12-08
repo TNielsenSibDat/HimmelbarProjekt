@@ -6,16 +6,18 @@ namespace HimmelbarProjekt.Services
 {
     public class OrderService
     {
-        public IOrderRepository orderRepository;
+        IOrderRepository orderRepository;
         IItemRepository itemRepository;
         IIngredientRepository ingredientRepository;
 
+        OrderNotification notifier;
 
-        public OrderService(IOrderRepository orderRepository, IItemRepository itemRepository, IIngredientRepository ingredientRepository)
+        public OrderService(IOrderRepository orderRepository, IItemRepository itemRepository, IIngredientRepository ingredientRepository, OrderNotification notifier)
         {
             this.orderRepository = orderRepository;
             this.itemRepository = itemRepository;
             this.ingredientRepository = ingredientRepository;
+            this.notifier = notifier;
         }
 
         public void AddOrder(int userId, int tableId, List<ItemModel> items)
@@ -24,7 +26,15 @@ namespace HimmelbarProjekt.Services
             
             AddItemsInOrder(orderId, items);
 
-            
+            OrderModel order = orderRepository.GetOrderByOrderId(orderId);
+
+            if (order != null)
+            {
+                order.items = items;
+                notifier.NotifyObservers(order);
+            }
+
+
         }
 
         public void AddItemsInOrder(int orderId, List<ItemModel> items)
@@ -51,6 +61,46 @@ namespace HimmelbarProjekt.Services
             }
 
             return orders;
+        }
+
+        public List<OrderModel> GetOrders()
+        {
+
+            List<OrderModel> orders = orderRepository.GetAllOrders();
+
+            foreach (var order in orders)
+            {
+                order.items = itemRepository.GetItemsForOrder(order.orderId);
+
+                foreach (var item in order.items)
+                {
+                    item.Ingredients = ingredientRepository.GetIngredientsForItem(item.ItemId);
+                }
+            }
+
+            return orders;
+        }
+
+        public void UpdateStatusForOrder(int orderId, string status)
+        {
+            var order = orderRepository.GetOrderByOrderId(orderId);
+
+            if (order != null)
+            {
+                order.status = status;
+
+                orderRepository.UpdateOrder(order);
+            }
+        }
+
+        public void Subscribe(IOrderObserver observer)
+        {
+            notifier.Subscribe(observer);
+        }
+
+        public void UnSubscribe(IOrderObserver observer)
+        {
+            notifier.UnSubscribe(observer);
         }
 
         //Metode til at gemme order i databasen sendes til repo

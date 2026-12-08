@@ -128,5 +128,112 @@ namespace HimmelbarProjekt.Repositories
 
             return orders;
         }
+
+
+        public List<OrderModel> GetAllOrders()
+        {
+            List<OrderModel> orders = new List<OrderModel>();
+
+            using IDbConnection connection = factory.CreateConnection();
+
+            connection.Open();
+
+            using IDbCommand command = connection.CreateCommand();
+
+            command.CommandText = @"SELECT * FROM ""Order""";
+
+            using IDataReader reader = command.ExecuteReader();
+
+            while (reader.Read())
+            {
+                OrderModel order = new OrderModel();
+
+                int orderId = reader.GetInt32(reader.GetOrdinal("OrderId"));
+                string status = reader.GetString(reader.GetOrdinal("Status"));
+                int tableId = reader.GetInt32(reader.GetOrdinal("TableId"));
+                int retrievedUserId = reader.GetInt32(reader.GetOrdinal("User_Id"));
+
+                order.orderId = orderId;
+                order.status = status;
+                order.tableId = tableId;
+                order.userId = retrievedUserId;
+
+                orders.Add(order);
+            }
+
+            return orders;
+        }
+
+        public OrderModel GetOrderByOrderId(int orderId)
+        {
+            OrderModel order = new OrderModel();
+            using IDbConnection connection = factory.CreateConnection();
+
+            connection.Open();
+
+            using IDbCommand command = connection.CreateCommand();
+
+            command.CommandText = @"SELECT OrderId, Status, TableId, User_Id FROM ""Order"" WHERE OrderId = @OrderId";
+
+            IDbDataParameter parameter = command.CreateParameter();
+            parameter.ParameterName = "@OrderId";
+            parameter.Value = orderId;
+
+            command.Parameters.Add(parameter);
+
+            using IDataReader reader = command.ExecuteReader();
+
+            if (reader.Read())
+            {
+
+                int retrievedOrderId = reader.GetInt32(reader.GetOrdinal("OrderId"));
+                string status = reader.GetString(reader.GetOrdinal("Status"));
+                int tableId = reader.GetInt32(reader.GetOrdinal("TableId"));
+                int retrievedUserId = reader.GetInt32(reader.GetOrdinal("User_Id"));
+
+                order.orderId = retrievedOrderId;
+                order.status = status;
+                order.tableId = tableId;
+                order.userId = retrievedUserId;
+
+                
+            }
+
+            return order;
+        }
+
+
+        public void UpdateOrder(OrderModel order)
+        {
+            using IDbConnection connection = factory.CreateConnection();
+
+            connection.Open();
+
+            using IDbCommand command = connection.CreateCommand();
+
+            command.CommandText = @"UPDATE ""Order"" SET Status = @Status, TableId = @TableId, User_Id = @UserId WHERE OrderId = @OrderId";
+
+            IDbDataParameter statusParameter = command.CreateParameter();
+            statusParameter.ParameterName = "@Status";
+            statusParameter.Value = order.status;
+            command.Parameters.Add(statusParameter);
+
+            IDbDataParameter tableParameter = command.CreateParameter();
+            tableParameter.ParameterName = "@TableId";
+            tableParameter.Value = order.tableId;
+            command.Parameters.Add(tableParameter);
+
+            IDbDataParameter userParameter = command.CreateParameter();
+            userParameter.ParameterName = "@UserId";
+            userParameter.Value = order.userId;
+            command.Parameters.Add(userParameter);
+
+            IDbDataParameter orderIdParameter = command.CreateParameter();
+            orderIdParameter.ParameterName = "@OrderId";
+            orderIdParameter.Value = order.orderId;
+            command.Parameters.Add(orderIdParameter);
+
+            command.ExecuteNonQuery();
+        }
     }
 }

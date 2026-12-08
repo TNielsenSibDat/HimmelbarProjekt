@@ -17,7 +17,16 @@
 
 @if (!cartService.Items.Any())
 {
-    <p>Kurven er tom.</p>
+    
+    <AuthorizeView Roles="User">
+        <Authorized>
+            <p>Kurven er tom.</p>
+        </Authorized>
+
+        <NotAuthorized>
+            <p>Opret profil for at bestille</p>
+        </NotAuthorized>
+    </AuthorizeView>
 }
 else
 {
