@@ -1,11 +1,12 @@
 ﻿using HimmelbarProjekt.DB;
+using HimmelbarProjekt.Interfaces;
 using HimmelbarProjekt.Models;
 using System.Data;
 
 
 namespace HimmelbarProjekt.Repositories
 {
-    public class UserRepository
+    public class UserRepository : IUserRepository
     {
         //Injector databaseFactory
         IDatabaseFactory factory;

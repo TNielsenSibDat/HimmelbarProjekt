@@ -2,6 +2,7 @@
 @inject ItemService itemService
 @inject CartService cartService
 @inject NavigationManager navigation
+@using Microsoft.AspNetCore.Components.Authorization
 @rendermode InteractiveServer
 
 <PageTitle>Menu</PageTitle>
@@ -31,9 +32,20 @@
                     <div class="item-price">@item.Price kr</div>
                 </div>
 
-                <button class="order-button" @onclick="() => AddItem(item)">
-                    Order
-                </button>
+                <AuthorizeView Roles="User">
+                    <Authorized>
+                        <button class="order-button" @onclick="() => AddItem(item)">
+                            Bestil
+                        </button>
+                    </Authorized>
+                    
+                    <NotAuthorized>
+                        <button disabled class="order-button" @onclick="() => AddItem(item)">
+                            Opret profil for at bestille
+                        </button>
+                    </NotAuthorized>
+                </AuthorizeView>
+                
             </div>
         }
     </div>
@@ -48,9 +60,19 @@
                     <div class="item-price">@item.Price kr</div>
                 </div>
 
-                <button class="order-button" @onclick="() => AddItem(item)">
-                    Order
-                </button>
+                <AuthorizeView Roles="User">
+                    <Authorized>
+                        <button class="order-button" @onclick="() => AddItem(item)">
+                            Bestil
+                        </button>
+                    </Authorized>
+                    
+                    <NotAuthorized>
+                        <button disabled class="order-button" @onclick="() => AddItem(item)">
+                            Opret profil for at bestille
+                        </button>
+                    </NotAuthorized>
+                </AuthorizeView>
 
             </div>
         }
@@ -66,9 +88,19 @@
                     <div class="item-price">@item.Price kr</div>
                 </div>
 
-                <button class="order-button" @onclick="() => AddItem(item)">
-                    Order
-                </button>
+                <AuthorizeView Roles="User">
+                    <Authorized>
+                        <button class="order-button" @onclick="() => AddItem(item)">
+                            Bestil
+                        </button>
+                    </Authorized>
+                    
+                    <NotAuthorized>
+                        <button disabled class="order-button" @onclick="() => AddItem(item)">
+                            Opret profil for at bestille
+                        </button>
+                    </NotAuthorized>
+                </AuthorizeView>
             </div>
         }
     </div>
@@ -83,9 +115,19 @@
                     <div class="item-price">@item.Price kr</div>
                 </div>
 
-                <button class="order-button" @onclick="() => AddItem(item)">
-                    Order
-                </button>
+               <AuthorizeView Roles="User">
+                    <Authorized>
+                        <button class="order-button" @onclick="() => AddItem(item)">
+                            Bestil
+                        </button>
+                    </Authorized>
+                    
+                    <NotAuthorized>
+                        <button disabled class="order-button" @onclick="() => AddItem(item)">
+                            Opret profil for at bestille
+                        </button>
+                    </NotAuthorized>
+                </AuthorizeView>
             </div>
         }
     </div>

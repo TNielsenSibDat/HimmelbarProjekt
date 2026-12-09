@@ -1,10 +1,11 @@
 ﻿using HimmelbarProjekt.DB;
+using HimmelbarProjekt.Interfaces;
 using HimmelbarProjekt.Models;
 using System.Data;
 
 namespace HimmelbarProjekt.Repositories
 {
-    public class IngredientRepository
+    public class IngredientRepository: IIngredientRepository
     {
 
         IDatabaseFactory factory;

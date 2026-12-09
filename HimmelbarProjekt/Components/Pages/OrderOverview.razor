@@ -1,0 +1,170 @@
+﻿@page "/orderoverview"
+@rendermode InteractiveServer
+@implements IOrderObserver
+@implements IDisposable
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Roles = "Employee")]
+
+@inject OrderService orderService
+
+<h1>Ordreoversigt</h1>
+
+@if (!string.IsNullOrEmpty(notification))
+{
+    <div class="alert alert-success">
+        @notification
+    </div>
+}
+
+<h2>Aktive ordrer</h2>
+
+@if (!activeOrders.Any())
+{
+    <p>Ingen aktive ordrer.</p>
+}
+else
+{
+    @foreach (var order in activeOrders)
+    {
+        <div class="order-card">
+
+            <h3>Ordre #@order.orderId</h3>
+
+            <p>
+                <strong>Status:</strong> @order.status
+            </p>
+
+            <p>
+                <strong>Bord:</strong> @order.tableId
+            </p>
+
+            <h4>Varer</h4>
+
+            @foreach (var item in order.items ?? new List<ItemModel>())
+            {
+                <div class="item-card">
+                    <strong>@item.ItemName</strong> - @item.Price kr
+                </div>
+            }
+
+            <p>
+                <strong>Total:</strong>
+                @order.items?.Sum(i => i.Price) kr
+            </p>
+
+            <select value="@order.status"
+                    @onchange="(e) => UpdateStatus(order, e.Value?.ToString())">
+
+                <option value="Modtaget">Modtaget</option>
+                <option value="Igang">Igang</option>
+                <option value="På vej">På vej</option>
+                <option value="Færdig">Færdig</option>
+
+            </select>
+
+        </div>
+    }
+}
+
+<hr />
+
+<h2>Færdige ordrer</h2>
+
+@if (!finishedOrders.Any())
+{
+    <p>Ingen færdige ordrer.</p>
+}
+else
+{
+    @foreach (var order in finishedOrders)
+    {
+        <div class="order-card">
+
+            <h3>Ordre #@order.orderId</h3>
+
+            <p>
+                <strong>Status:</strong> @order.status
+            </p>
+
+            <p>
+                <strong>Bord:</strong> @order.tableId
+            </p>
+
+            <h4>Varer</h4>
+
+            @foreach (var item in order.items ?? new List<ItemModel>())
+            {
+                <div class="item-card">
+                    <strong>@item.ItemName</strong> - @item.Price kr
+                </div>
+            }
+
+            <p>
+                <strong>Total:</strong>
+                @order.items?.Sum(i => i.Price) kr
+            </p>
+
+            <select value="@order.status" @onchange="(e) => UpdateStatus(order, e.Value?.ToString())">
+
+                <option value="Modtaget">Modtaget</option>
+                <option value="Igang">Igang</option>
+                <option value="På vej">På vej</option>
+                <option value="Færdig">Færdig</option>
+
+            </select>
+
+        </div>
+    }
+}
+
+@code {
+
+    private List<OrderModel> orders = new();
+
+    private List<OrderModel> activeOrders = new();
+    private List<OrderModel> finishedOrders = new();
+
+
+
+    private string notification = "";
+
+    protected override void OnInitialized()
+    {
+        orders = orderService.GetOrders();
+        activeOrders = orders.Where(o => o.status != "Færdig").ToList();
+
+        finishedOrders = orders.Where(o => o.status == "Færdig").ToList();
+        orderService.Subscribe(this);
+    }
+
+    private void UpdateStatus(OrderModel order, string? status)
+    {
+        if (string.IsNullOrEmpty(status))
+            return;
+
+        order.status = status;
+
+        orderService.UpdateStatusForOrder(order.orderId, status);
+        activeOrders = orders.Where(o => o.status != "Færdig").ToList();
+
+        finishedOrders = orders.Where(o => o.status == "Færdig").ToList();
+    }
+
+    public void OrderCreated(OrderModel order)
+    {
+        notification = $"Ny ordre modtaget! Ordre #{order.orderId}";
+
+        orders = orderService.GetOrders();
+        activeOrders = orders.Where(o => o.status != "Færdig").ToList();
+
+        finishedOrders = orders.Where(o => o.status == "Færdig").ToList();
+
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        orderService.UnSubscribe(this);
+    }
+
+}

@@ -1,11 +1,12 @@
 ﻿using HimmelbarProjekt.DB;
+using HimmelbarProjekt.Interfaces;
 using HimmelbarProjekt.Models;
 using Microsoft.Data.Sqlite;
 using System.Data;
 
 namespace HimmelbarProjekt.Repositories
 {
-    public class ItemRepository
+    public class ItemRepository : IItemRepository
     {
         IDatabaseFactory factory;
         public ItemRepository(IDatabaseFactory factory)
