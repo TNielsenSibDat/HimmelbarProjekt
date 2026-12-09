@@ -33,6 +33,7 @@ namespace HimmelbarProjekt
             builder.Services.AddScoped<UserService>();
             builder.Services.AddSingleton<CartService>();
             builder.Services.AddSingleton<OrderNotification>();
+            builder.Services.AddScoped<AgeVerifyService>();
             builder.Services.AddSingleton<IDatabaseFactory>(_ => new SQLiteDatabaseFactory(connectionstring));
 
 

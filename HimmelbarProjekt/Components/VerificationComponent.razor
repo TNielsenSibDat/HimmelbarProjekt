@@ -1,0 +1,61 @@
+﻿@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Components.Authorization
+@inject AuthenticationStateProvider AuthProvider
+@inject AgeVerifyService AgeVerifyService
+
+@if (showAgePopup)
+{
+    <div class="popup-overlay">
+
+        <div class="popup">
+
+            <h3>Aldersbekræftelse</h3>
+
+            <p>
+                Du skal være mindst 18 år for at benytte systemet.
+            </p>
+
+            <div class="checkbox-row">
+                <input type="checkbox" id="ageCheck" @bind="isChecked" />
+                <label for="ageCheck">
+                    Jeg bekræfter at jeg er fyldt 18 år
+                </label>
+            </div>
+
+            <button class="confirm-button"
+                    disabled="@(!isChecked)"
+                    @onclick="ConfirmAge">
+                Fortsæt
+            </button>
+
+        </div>
+
+    </div>
+}
+
+@code {
+
+    private bool showAgePopup;
+    private bool isChecked;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthProvider.GetAuthenticationStateAsync();
+
+        bool isLoggedIn =
+            authState.User.Identity?.IsAuthenticated ?? false;
+
+        showAgePopup =
+            !isLoggedIn &&
+            !AgeVerifyService.IsVerified;
+    }
+
+    private void ConfirmAge()
+    {
+        AgeVerifyService.IsVerified = true;
+
+        showAgePopup = false;
+
+        StateHasChanged();
+    }
+}
