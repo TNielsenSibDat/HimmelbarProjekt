@@ -101,6 +101,89 @@ namespace HimmelbarProjekt.Repositories
 
             return items;
         }
+
+        public void SubtractItem(int itemId)
+        {
+            using IDbConnection connection = factory.CreateConnection();
+
+            connection.Open();
+
+            using IDbCommand command = connection.CreateCommand();
+
+            command.CommandText = @"UPDATE Item SET Amount = Amount - 1 WHERE ItemId = @ItemId AND Amount > 0";
+
+            IDbDataParameter parameter = command.CreateParameter();
+            parameter.ParameterName = "@ItemId";
+            parameter.Value = itemId;
+
+            command.Parameters.Add(parameter);
+
+            command.ExecuteNonQuery();
+        }
+
+
+        public ItemModel GetItemByItemId(int itemId)
+        {
+            ItemModel item = new();
+
+            using IDbConnection connection = factory.CreateConnection();
+
+            connection.Open();
+
+            using IDbCommand command = connection.CreateCommand();
+
+            command.CommandText = @"SELECT ItemId, ItemName, Amount, Type, ItemPrice FROM Item WHERE ItemId = @ItemId";
+
+            IDbDataParameter parameter = command.CreateParameter();
+
+            parameter.ParameterName = "@ItemId";
+            parameter.Value = itemId;
+
+            command.Parameters.Add(parameter);
+
+            using IDataReader reader = command.ExecuteReader();
+
+            if (reader.Read())
+            {
+                item.ItemId = reader.GetInt32(0);
+                item.ItemName = reader.GetString(1);
+                item.Amount = reader.GetInt32(2);
+                item.Type = reader.GetInt32(3);
+                item.Price = reader.GetDecimal(4);
+            }
+
+            return item;
+        }
+
+        public List<ItemModel> GetAllItems()
+        {
+            List<ItemModel> items = new();
+
+            using IDbConnection connection = factory.CreateConnection();
+
+            connection.Open();
+
+            using IDbCommand command = connection.CreateCommand();
+
+            command.CommandText = "SELECT * FROM Item";
+
+            using IDataReader reader = command.ExecuteReader();
+
+            while (reader.Read())
+            {
+                ItemModel item = new();
+
+                item.ItemId = reader.GetInt32(reader.GetOrdinal("ItemId"));
+                item.ItemName = reader.GetString(reader.GetOrdinal("ItemName"));
+                item.Amount = reader.GetInt32(reader.GetOrdinal("Amount"));
+                item.Type = reader.GetInt32(reader.GetOrdinal("Type"));
+                item.Price = reader.GetDecimal(reader.GetOrdinal("ItemPrice"));
+
+                items.Add(item);
+            }
+
+            return items;
+        }
     }
 
 }

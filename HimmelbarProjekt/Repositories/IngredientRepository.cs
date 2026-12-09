@@ -57,5 +57,55 @@ namespace HimmelbarProjekt.Repositories
             return ingredients;
 
         }
+
+        public void SubtractIngredient(int ingredientId)
+        {
+            using IDbConnection connection = factory.CreateConnection();
+
+            connection.Open();
+
+            using IDbCommand command = connection.CreateCommand();
+
+            command.CommandText = @"UPDATE Ingredient SET Amount = Amount - 1 WHERE IngredientId = @IngredientId AND Amount > 0";
+
+            IDbDataParameter parameter = command.CreateParameter();
+            parameter.ParameterName = "@IngredientId";
+            parameter.Value = ingredientId;
+
+            command.Parameters.Add(parameter);
+
+            command.ExecuteNonQuery();
+        }
+
+
+        public List<IngredientModel> GetAllIngredients()
+        {
+            List<IngredientModel> ingredients = new();
+
+            using IDbConnection connection = factory.CreateConnection();
+
+            connection.Open();
+
+            using IDbCommand command = connection.CreateCommand();
+
+            command.CommandText = "SELECT * FROM Ingredient";
+
+            using IDataReader reader = command.ExecuteReader();
+
+            while (reader.Read())
+            {
+                IngredientModel ingredient = new();
+
+                ingredient.IngredientId = reader.GetInt32(reader.GetOrdinal("IngredientId"));
+
+                ingredient.IngredientName = reader.GetString(reader.GetOrdinal("IngredientName"));
+
+                ingredient.Amount = reader.GetInt32(reader.GetOrdinal("Amount"));
+
+                ingredients.Add(ingredient);
+            }
+
+            return ingredients;
+        }
     }
 }

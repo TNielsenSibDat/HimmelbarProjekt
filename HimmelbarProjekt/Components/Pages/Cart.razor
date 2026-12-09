@@ -128,22 +128,30 @@ else
 
     private void CreateOrder()
     {
-        if(tableNumber < 1 || tableNumber > 100)
+        try
         {
-            message = "Bordnummer skal være mellem 1 og 100";
-            return;
-        }
 
-        if(userId == 0)
+            if(tableNumber < 1 || tableNumber > 100)
+            {
+                message = "Bordnummer skal være mellem 1 og 100";
+                return;
+            }
+
+            if(userId == 0)
+            {
+                message = "Du skal være logget ind for at bestille gennem appen";
+                return;
+            }
+
+            orderService.AddOrder(userId, tableNumber, cartService.Items);
+
+            cartService.Clear();
+            message = "";
+        }
+        catch(Exception e)
         {
-            message = "Du skal være logget ind for at bestille gennem appen";
-            return;
+            message = e.Message;
         }
-
-        orderService.AddOrder(userId, tableNumber, cartService.Items);
-
-        cartService.Clear();
-        message = "";
     }
 
     private void ShowHome()

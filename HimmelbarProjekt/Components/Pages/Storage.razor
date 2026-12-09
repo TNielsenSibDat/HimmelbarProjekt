@@ -1,0 +1,73 @@
+﻿@page "/storage"
+@rendermode InteractiveServer
+
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Roles = "Employee")]
+
+@inject ItemService itemService
+@inject IngredientService ingredientService
+
+<h1>Lageroversigt</h1>
+
+<h2>Varer</h2>
+
+@if (!items.Any())
+{
+    <p>Ingen varer fundet.</p>
+}
+else
+{
+    <div class="storage-section">
+        @foreach (var item in items)
+        {
+            <div class="storage-card">
+
+                <h4>@item.ItemName</h4>
+
+                <p>
+                    <strong>Antal:</strong>
+                    @item.Amount
+                </p>
+
+            </div>
+        }
+    </div>
+}
+
+<h2>Ingredienser</h2>
+
+@if (!ingredients.Any())
+{
+    <p>Ingen ingredienser fundet.</p>
+}
+else
+{
+    <div class="storage-section">
+        @foreach (var ingredient in ingredients)
+        {
+            <div class="storage-card">
+
+                <h4>@ingredient.IngredientName</h4>
+
+                <p>
+                    <strong>Antal:</strong>
+                    @ingredient.Amount
+                </p>
+
+            </div>
+        }
+    </div>
+}
+
+@code {
+
+    private List<ItemModel> items = new();
+
+    private List<IngredientModel> ingredients = new();
+
+    protected override void OnInitialized()
+    {
+        items = itemService.GetItems();
+        ingredients = ingredientService.GetIngredients();
+    }
+}

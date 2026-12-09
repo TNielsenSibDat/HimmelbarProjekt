@@ -1,5 +1,6 @@
 ﻿@page "/"
 @inject ItemService itemService
+@inject OrderService orderService
 @inject CartService cartService
 @inject NavigationManager navigation
 @using Microsoft.AspNetCore.Components.Authorization
@@ -34,9 +35,19 @@
 
                 <AuthorizeView Roles="User">
                     <Authorized>
-                        <button class="order-button" @onclick="() => AddItem(item)">
-                            Bestil
-                        </button>
+                        @if (orderService.CanOrder(item))
+                        {
+                            <button class="order-button"
+                                    @onclick="() => AddItem(item)">
+                                Bestil
+                            </button>
+                        }
+                        else
+                        {
+                            <button disabled class="order-button">
+                                Udsolgt
+                            </button>
+                        }
                     </Authorized>
                     
                     <NotAuthorized>
@@ -62,9 +73,19 @@
 
                 <AuthorizeView Roles="User">
                     <Authorized>
-                        <button class="order-button" @onclick="() => AddItem(item)">
-                            Bestil
-                        </button>
+                        @if (orderService.CanOrder(item))
+                        {
+                            <button class="order-button"
+                                    @onclick="() => AddItem(item)">
+                                Bestil
+                            </button>
+                        }
+                        else
+                        {
+                            <button disabled class="order-button">
+                                Udsolgt
+                            </button>
+                        }
                     </Authorized>
                     
                     <NotAuthorized>
@@ -90,9 +111,19 @@
 
                 <AuthorizeView Roles="User">
                     <Authorized>
-                        <button class="order-button" @onclick="() => AddItem(item)">
-                            Bestil
-                        </button>
+                        @if (orderService.CanOrder(item))
+                        {
+                            <button class="order-button"
+                                    @onclick="() => AddItem(item)">
+                                Bestil
+                            </button>
+                        }
+                        else
+                        {
+                            <button disabled class="order-button">
+                                Udsolgt
+                            </button>
+                        }
                     </Authorized>
                     
                     <NotAuthorized>
@@ -117,9 +148,19 @@
 
                <AuthorizeView Roles="User">
                     <Authorized>
-                        <button class="order-button" @onclick="() => AddItem(item)">
-                            Bestil
-                        </button>
+                        @if (orderService.CanOrder(item))
+                        {
+                            <button class="order-button"
+                                    @onclick="() => AddItem(item)">
+                                Bestil
+                            </button>
+                        }
+                        else
+                        {
+                            <button disabled class="order-button">
+                                Udsolgt
+                            </button>
+                        }
                     </Authorized>
                     
                     <NotAuthorized>

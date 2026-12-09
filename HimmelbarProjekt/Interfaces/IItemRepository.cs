@@ -9,6 +9,12 @@ namespace HimmelbarProjekt.Interfaces
         
 
         public List<ItemModel> GetItemsForOrder(int orderId);
+
+
+        public void SubtractItem(int itemId);
         
+        public ItemModel GetItemByItemId(int itemId);
+
+        public List<ItemModel> GetAllItems();
     }
 }

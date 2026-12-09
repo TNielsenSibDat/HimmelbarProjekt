@@ -19,5 +19,10 @@ namespace HimmelbarProjekt.Services
         {
             return ingredientRepository.GetIngredientsForItem(itemId);
         }
+
+        public List<IngredientModel> GetIngredients()
+        {
+            return ingredientRepository.GetAllIngredients();
+        }
     }
 }

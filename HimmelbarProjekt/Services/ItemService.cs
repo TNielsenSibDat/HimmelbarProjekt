@@ -17,7 +17,11 @@ namespace HimmelbarProjekt.Services
             return itemRepository.GetAllItemsByType(itemType);
         }
 
-        
+
+        public List<ItemModel> GetItems()
+        {
+            return itemRepository.GetAllItems();
+        }
 
     }
 }
