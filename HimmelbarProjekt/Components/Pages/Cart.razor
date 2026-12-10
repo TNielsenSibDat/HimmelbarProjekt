@@ -52,10 +52,7 @@ else
                     <div class="ingredient-row">
                         <span>@ingredient.IngredientName</span>
 
-                        <button class="ingredient-button"
-                                @onclick="() => RemoveIngredient(item, ingredient)">
-                            Fjern
-                        </button>
+                        
                     </div>
                 }
             }
@@ -115,10 +112,7 @@ else
 
     }
 
-    private void RemoveIngredient(ItemModel item, IngredientModel ingredient)
-    {
-        item.Ingredients.Remove(ingredient);
-    } 
+   
 
     private void RemoveItem(ItemModel item)
     {
