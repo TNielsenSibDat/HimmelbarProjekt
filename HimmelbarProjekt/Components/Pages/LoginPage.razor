@@ -16,7 +16,7 @@
 <AuthorizeView>
     <!--hvis user er logged in vises knap til at logge ud -->
     <Authorized>
-        <p>You are logged in as <strong>@context.User.Identity?.Name</strong></p>
+        <p>Du er logget ind som: <strong>@context.User.Identity?.Name</strong></p>
         <form method="post" action="/account/logout">
             <button type="submit">Logout</button>
         </form>

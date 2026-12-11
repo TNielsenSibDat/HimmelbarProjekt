@@ -35,7 +35,7 @@
 
                 <AuthorizeView Roles="User">
                     <Authorized>
-                        @if (orderService.CanOrder(item))
+                        @if (itemService.CanOrder(item))
                         {
                             <button class="order-button"
                                     @onclick="() => AddItem(item)">
@@ -73,7 +73,7 @@
 
                 <AuthorizeView Roles="User">
                     <Authorized>
-                        @if (orderService.CanOrder(item))
+                        @if (itemService.CanOrder(item))
                         {
                             <button class="order-button"
                                     @onclick="() => AddItem(item)">
@@ -111,7 +111,7 @@
 
                 <AuthorizeView Roles="User">
                     <Authorized>
-                        @if (orderService.CanOrder(item))
+                        @if (itemService.CanOrder(item))
                         {
                             <button class="order-button"
                                     @onclick="() => AddItem(item)">
@@ -148,7 +148,7 @@
 
                <AuthorizeView Roles="User">
                     <Authorized>
-                        @if (orderService.CanOrder(item))
+                        @if (itemService.CanOrder(item))
                         {
                             <button class="order-button"
                                     @onclick="() => AddItem(item)">

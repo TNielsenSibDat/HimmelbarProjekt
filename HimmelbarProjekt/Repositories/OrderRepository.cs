@@ -39,7 +39,7 @@ namespace HimmelbarProjekt.Repositories
 
             IDbDataParameter statusParameter = command.CreateParameter();
             statusParameter.ParameterName = "@Status";
-            statusParameter.Value = "Pending";
+            statusParameter.Value = "Afventer";
             command.Parameters.Add(statusParameter);
 
             IDbDataParameter tableParameter = command.CreateParameter();
